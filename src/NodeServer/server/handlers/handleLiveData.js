@@ -13,7 +13,7 @@
 
 const fs = require('fs').promises;
 const resMsg = require('../utils/resMsg').resMsg;
-const { readWeatherFile } = require('../utils/requestParser');
+const { readWeatherFile } = require('../utils/weatherStorage');
 
 async function handleLiveWeather(req, res, pathname) {
     console.log('HANDLE LIVE WEATHER');
