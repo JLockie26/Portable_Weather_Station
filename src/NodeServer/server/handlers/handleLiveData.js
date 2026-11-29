@@ -6,6 +6,8 @@
  * @author Jordan Locke
  * @version 0.2
  * @brief Refactored to follow same standards for handlers
+ * @bug As long as weatherLog.json file exists, latest data in file will always be sent to client, therefore user cannot see if weather station is offline
+ * Potential fix: compare last log to current log being sent, if no change, send appropriate response code. This will set front-end values to OFFLINE
  */
 "use strict"
 
