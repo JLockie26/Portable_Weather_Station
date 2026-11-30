@@ -11,7 +11,6 @@ async function checkFileExists(path) {
         await fs.access(path);
     } catch (err) {
         if(err.code === "ENOENT"){
-            console.log("File Does Not Exist");
             const defaultContent = "[]"; //Ensures that JSON object is an array when read in
             await fs.writeFile(path, defaultContent, "utf8");
         } else {
@@ -22,9 +21,16 @@ async function checkFileExists(path) {
 
 //Encapsulated read/write functions
 async function readWeatherFile(path) {
-    await checkFileExists(path);
-    const data = await fs.readFile(path, "utf8");
-    return JSON.parse(data);
+    try{
+        const data = await fs.readFile(path, "utf8");
+        return JSON.parse(data);
+    } catch (err) {
+        if(err.code === "ENOENT"){
+            return null;
+        } else {
+            throw err;
+        }
+    }
 }
 
 async function writeWeatherFile(path, dataObject) {

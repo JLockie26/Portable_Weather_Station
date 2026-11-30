@@ -5,14 +5,21 @@
  */
 "use strict"
 
-function validatePayload(bodyJSON){
-    let isValid = false;
+const ranges = {
+    temp: [0, 50],
+    humid: [0, 100],
+    press: [300, 1100]
+};
 
-    //Validate request body values
-    if(typeof bodyJSON.temp !== "number" || typeof bodyJSON.humid !== "number"){
-        return isValid;
-    }
-    return isValid = true;
+function validatePayload(bodyJSON){
+    if(!bodyJSON || typeof bodyJSON !== "object" || Array.isArray(bodyJSON))
+        return false;
+
+    return Object.entries(ranges).every(([key, [min, max]]) =>
+        Number.isFinite(bodyJSON[key]) &&
+        bodyJSON[key] >= min &&
+        bodyJSON[key] <= max
+    );
 }
 
 module.exports = {validatePayload};
