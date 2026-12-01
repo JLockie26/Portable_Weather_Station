@@ -26,6 +26,8 @@ function createStat() {
     };
 }
 
+//Creates a mock dashboard in which to test HTTP responses and value updates from
+//Returns the values of the updated stats, how many times the values were updated, and how many times the values were cleared for testing purposes
 function loadDashboard(fetch) {
     const stats = {
         tempStat: createStat(),
