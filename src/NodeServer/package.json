@@ -4,7 +4,7 @@
   "description": "The webserver component of the portable weather station",
   "main": "index.js",
   "scripts": {
-    "test": "node --test ../../tests/NodeServer/"
+    "test": "node --test ../../tests/NodeServer/unit/*.test.js"
   },
   "author": "Jordan Locke",
   "license": "ISC"
