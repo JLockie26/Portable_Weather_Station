@@ -16,11 +16,10 @@ function collectRequestBody(req) {
         req.on("end", () => {
             //Validate request body structure
             try {
-                body = JSON.parse(body);
+                resolve(JSON.parse(body));
             } catch(err) {
-                req.on("error", reject);
+                reject(err);
             }
-            resolve(body);
         });
 
         req.on("error", reject);

@@ -22,6 +22,7 @@ async function handleWeatherPost(req, res, pathname, logPath = 'server/data/weat
         let isValid = validatePayload(bodyJSON);
         if(!isValid){
             resMsg(res, 400, "Invalid or Malformed Weather Data");
+            return;
         }
         
         //Append valid request data to a log file

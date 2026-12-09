@@ -45,7 +45,7 @@ function reqImg(req, res, pathname){
     //create a readstream for image and serve to client
     const readStream = fs.createReadStream(filePath);
     readStream.on('open', () => {
-        res.writeHead(200, {'Content-Type': + contentType});
+        res.writeHead(200, {'Content-Type': contentType});
         readStream.pipe(res);
     });
     readStream.on('error', () =>{
