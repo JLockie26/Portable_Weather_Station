@@ -26,5 +26,5 @@ jobs:
       - name: Install Dependencies
         run: npm install
 
-      - name: Unit Tests Per Commit 
-        run: npm test:unit
+      - name: Run tests
+        run: npm test
