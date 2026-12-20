@@ -22,8 +22,9 @@ async function handleLiveWeather(req, res, pathname, logPath = 'server/data/weat
     try {
         await checkFileExists(logPath);
         const weatherLogJSON = await readWeatherFile(logPath);
+        const currentLog = weatherLogJSON.length > 0 ? weatherLogJSON[weatherLogJSON.length - 1] : [];
         res.writeHead(200, {'Content-Type' : 'application/json'});
-        res.end(JSON.stringify(weatherLogJSON[weatherLogJSON.length - 1]));
+        res.end(JSON.stringify(currentLog));
         console.log("JSON sent to client");
     } catch (err) {
         console.error(err);

@@ -17,24 +17,34 @@
 const { createServer } = require('./server/server');
 const router = require('./server/router');
 
-var handle = {};
+const defaultConfig = {
+    port: process.env.PORT || 3000,
+    weatherLogPath: process.env.WEATHER_LOG_PATH || './server/data/weatherLog.json'
+};
 
 //Defines required handlers and creates http server object
-function createApp(){
+function createApp(config = defaultConfig){
+    var handle = {};
     handle['/'] = require('./server/handlers/start').reqStart;
     handle['/css'] = require('./server/handlers/handleCSS').reqCSS;
     handle['/img'] = require('./server/handlers/handleImg').reqImg;
     handle['/js'] = require('./server/handlers/handleJS').reqJS;
     handle['/html'] = require('./server/handlers/handleHTML').reqHTML;
-    handle['/handleLiveWeather'] = require('./server/handlers/handleLiveData').handleLiveWeather;
-    handle['/handleArduinoPost'] = require('./server/handlers/weatherRoute').handleWeatherPost;
+    const { handleLiveWeather } = require('./server/handlers/handleLiveData');
+    const { handleWeatherPost } = require('./server/handlers/weatherRoute');
+
+    handle['/handleLiveWeather'] = (req, res, pathname) =>
+        handleLiveWeather(req, res, pathname, config.weatherLogPath);
+
+    handle['/handleArduinoPost'] = (req, res, pathname) =>
+        handleWeatherPost(req, res, pathname, config.weatherLogPath);
 
     return createServer(router.route, handle);
 }
 
 if(require.main === module){
-    const port = Number(process.env.PORT) || 3000;
-    const server = createApp();
+    const port = Number(defaultConfig.port);
+    const server = createApp(defaultConfig);
 
     server.listen(port, () => {
         const addr = server.address();

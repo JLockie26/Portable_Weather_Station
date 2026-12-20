@@ -21,8 +21,12 @@ async function checkFileExists(path) {
 
 //Encapsulated read/write functions
 async function readWeatherFile(path) {
+    let defaultValue = {};
     try{
         const data = await fs.readFile(path, "utf8");
+        if(!data.trim()){
+            return defaultValue;
+        }
         return JSON.parse(data);
     } catch (err) {
         if(err.code === "ENOENT"){

@@ -19,8 +19,7 @@ The documented tests focus on the interaction of several components to achieve a
 |---|---|---|---|---|
 | INT-FEDP-001 | Front-End & Data Persistence | Client requests latest data, log file exists on server | Dashboard updates with latest readings | clientrequest.test.js |
 | INT-FEDP-002 | Front-End & Data Persistence | Client requests new data but no new logs available  | Dashboard does not update | clientrequest.test.js |
-| INT-FEDP-003 | Front-End & Data Persistence | Client requests data when no data exists on server | Dashboard values changed to 'offline' | clientrequest.test.js |
-| INT-FEDP-004 | Front-End & Data Persistence | Client attempts to manipulate query parameters in GET request | Server ignored unauthorised parameters, returns only latest available sensor readings | clientrequest.test.js |
+| INT-FEDP-003 | Front-End & Data Persistence | Client requests data when no data exists on server | No dashboard updates, empty object recieved from server | clientrequest.test.js |
 | INT-DVDP-001| Data Validation & Data Persistence | Submit a complete & valid payload | Data is validated and stored in log file | stationrequest.test.js |
 | INT-DVDP-002 | Data Validation & Data Persistence | Submit a payload with missing information | Payload is rejected & not stored | stationrequest.test.js |
 | INT-DVDP-003 | Data Validation & Data Persistence | Submit a malformed payload | Payload is rejected & not stored | stationrequest.test.js |

@@ -23,27 +23,37 @@ async function updateLiveWeather() {
         let response = await fetch('/handleLiveWeather');
         if(!response.ok) {
             console.log(response.status);
-            tempStat.textContent = "Offline";
-            humidStat.textContent = "Offline";
-            pressStat.textContent = "Offline";
+            statsOffline(tempStat, humidStat, pressStat);
             return;
-        }else{
-            let data = await response.json();
-            tempStat.textContent = data.temp;
-            humidStat.textContent = data.humid;
-            pressStat.textContent = data.press;
         }
+
+        const data = await response.json();
+        console.log(data);
+
+        //Simple check for empty JSON object
+        if(Array.isArray(data) && data.length === 0){
+            console.log("No Data Available");
+            statsOffline(tempStat, humidStat, pressStat);
+            return;
+        }
+
+        tempStat.textContent = data.temp;
+        humidStat.textContent = data.humid;
+        pressStat.textContent = data.press;
 
         console.log("Live Data Loaded");
     } catch (err) {
         console.error(err);
-        tempStat.textContent = "Offline";
-        humidStat.textContent = "Offline";
-        pressStat.textContent = "Offline";
+        statsOffline(tempStat, humidStat, pressStat);
     }
 
     updateInterval = setInterval(updateLiveWeather, 60000);
+}
 
+function statsOffline(tempStat, humidStat, pressStat){
+    tempStat.textContent = "Offline";
+    humidStat.textContent = "Offline";
+    pressStat.textContent = "Offline";
 }
 
 export {updateLiveWeather};
