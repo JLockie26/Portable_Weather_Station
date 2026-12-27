@@ -24,4 +24,3 @@ The documented tests focus on the interaction of several components to achieve a
 | INT-DVDP-002 | Data Validation & Data Persistence | Submit a payload with missing information | Payload is rejected & not stored | stationrequest.test.js |
 | INT-DVDP-003 | Data Validation & Data Persistence | Submit a malformed payload | Payload is rejected & not stored | stationrequest.test.js |
 | INT-DVDP-004 | Data Validation & Data Persistence | Submit a payload with invalid measurements | Payload is rejected & not stored | stationrequest.test.js |
-| INT-DVDPFE-001 | Data Validation, Data Persistence, Front-End | Submit payload at same time as client requests data | Client request returns a consistent & complete reading without corruption or partial data | stationtoclient.test.js |
