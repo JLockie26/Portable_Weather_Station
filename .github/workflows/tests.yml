@@ -4,6 +4,10 @@
 name: NodeJS Unit Tests
 
 on:
+  push:
+    branches-ignore:
+      - master
+
   pull_request:
     types: [opened, synchronize, reopened]
     branches:
