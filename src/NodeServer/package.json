@@ -1,0 +1,12 @@
+{
+  "name": "nodeserver",
+  "version": "0.0.2",
+  "description": "The webserver component of the portable weather station",
+  "main": "index.js",
+  "scripts": {
+    "test:unit": "node --test ../../tests/NodeServer/unit/*.test.js",
+    "test:integration": "node --test ../../tests/NodeServer/integration/*.test.js"
+  },
+  "author": "Jordan Locke",
+  "license": "ISC"
+}
