@@ -4,10 +4,20 @@
 name: NodeJS Unit Tests
 
 on:
-  push
+  push:
+    branches-ignore:
+      - main
+
+  pull_request:
+    types: [closed]
+    branches:
+      - main
 
 jobs:
-  test:
+
+  #Unit tests are performed once per push to working branch
+  unit-test:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
 
     defaults:
@@ -28,3 +38,26 @@ jobs:
 
       - name: Run Unit Tests per Commit 
         run: npm run test:unit 
+
+  integration-test:
+    if: github.event_name == 'pull_request' && github.pull_request.merged == true
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: ./src/NodeServer
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '25'
+
+      - name: Install Dependencies
+        run: npm install
+
+      - name: Run Unit Tests per Commit 
+        run: npm run test:integration 
