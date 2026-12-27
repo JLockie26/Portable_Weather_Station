@@ -40,7 +40,7 @@ jobs:
         run: npm run test:unit 
 
   integration-test:
-    if: github.event_name == 'pull_request' && github.pull_request.merged == true
+    if: github.event_name == 'pull_request' && github.event.action != 'closed' 
     runs-on: ubuntu-latest
 
     defaults:
